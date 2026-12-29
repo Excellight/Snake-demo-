@@ -1,6 +1,7 @@
 // Arcade data, saved profile, game rules, and the static-page interface.
-const COLS = 20;
-const ROWS = 20;
+let COLS = 20;
+let ROWS = 20;
+const ADVENTURE_WORLD_SIZE = 60;
 const SAVE_KEY = "snake-arcade-save-v1";
 
 const worlds = [
@@ -12,7 +13,7 @@ const worlds = [
 ];
 
 const modeInfo = {
-  adventure: { title: "Adventure", symbol: "◈", tag: "LEVEL BY LEVEL", description: "Take on handcrafted maps, collect the target, and open the next part of the world.", objective: "Clear the level objective to unlock your next map.", speed: 1 },
+  adventure: { title: "Adventure", symbol: "◈", tag: "LEVEL BY LEVEL", description: "Explore a 60×60 world. The camera follows your snake as new parts of the map come into view.", objective: "Explore, collect the target, and reach the true edge of the world only when you get there.", speed: 1 },
   classic: { title: "Classic", symbol: "↗", tag: "ENDLESS ARCADE", description: "The original rules: eat, grow, and see how long you can keep your tail out of the way.", objective: "Collect as many apples as you can. The board wraps at the edges.", speed: 1 },
   time: { title: "Time Attack", symbol: "◷", tag: "60 SECOND SPRINT", description: "The clock is ticking. Stack up points before your minute in the arcade is up.", objective: "Score as much as possible before time runs out.", speed: 1.12 },
   survival: { title: "Survival", symbol: "⚡", tag: "RAMPING SPEED", description: "Stay alive as the pace climbs every few apples. How long can you hang on?", objective: "Survive as long as possible. Speed ramps every 5 apples.", speed: 1.1 },
@@ -362,8 +363,13 @@ function buildObstacles(levelIndex) {
   const local = levelIndex % 3;
   const pattern = (world + local) % 3;
   const cells = [];
+  const offset = COLS > 20 ? Math.floor((COLS - 20) / 2) : 0;
   const add = (x, y) => {
-    if (x >= 1 && x < COLS - 1 && y >= 1 && y < ROWS - 1 && !(x >= 8 && x <= 11 && y >= 8 && y <= 11)) cells.push({ x, y });
+    const worldX = x + offset;
+    const worldY = y + offset;
+    const center = Math.floor(COLS / 2);
+    const inStartZone = worldX >= center - 2 && worldX <= center + 2 && worldY >= center - 2 && worldY <= center + 2;
+    if (worldX >= 1 && worldX < COLS - 1 && worldY >= 1 && worldY < ROWS - 1 && !inStartZone) cells.push({ x: worldX, y: worldY });
   };
   if (levelIndex === 1) {
     for (let x = 2; x < 6; x++) { add(x, 4); add(19 - x, 15); }
@@ -407,6 +413,10 @@ function startGame(options = {}) {
     return;
   }
   const info = levelInfo(level);
+  COLS = mode === "adventure" ? ADVENTURE_WORLD_SIZE : 20;
+  ROWS = mode === "adventure" ? ADVENTURE_WORLD_SIZE : 20;
+  const startX = mode === "adventure" ? Math.floor(COLS / 2) : 4;
+  const startY = mode === "adventure" ? Math.floor(ROWS / 2) : 10;
   run = {
     mode, level, world: mode === "classic" || mode === "time" || mode === "survival" ? 0 : info.world,
     goal: info.goal, levelSpeed: info.speed, apples: 0, collectibles: 0, timeLeft: mode === "time" ? 60 : mode === "challenge" ? 45 : null,
@@ -414,11 +424,14 @@ function startGame(options = {}) {
   };
   if (mode === "classic" || mode === "time" || mode === "survival") run.world = 0;
   obstacles = mode === "adventure" || mode === "challenge" ? buildObstacles(level) : [];
-  snake = [{ x: 4, y: 10 }, { x: 3, y: 10 }, { x: 2, y: 10 }];
+  snake = [{ x: startX, y: startY }, { x: startX - 1, y: startY }, { x: startX - 2, y: startY }];
   dir = { x: 1, y: 0 };
   nextDir = { x: 1, y: 0 };
   score = 0;
   gamePhase = "ready";
+  document.querySelector(".canvas-frame")?.classList.toggle("is-adventure", mode === "adventure");
+  document.querySelector(".board-wrap")?.classList.toggle("is-adventure", mode === "adventure");
+  document.querySelector(".game-layout")?.classList.toggle("is-adventure", mode === "adventure");
   runRecorded = false;
   food = spawnFood();
   profile.lastRun = { mode, level };
@@ -504,7 +517,9 @@ function tick() {
   if (hitsWall || hitsObstacle || hitsSnake) {
     if (run.effects.shield > 0) {
       run.effects.shield = 0;
-      snake = [{ x: 4, y: 10 }, { x: 3, y: 10 }, { x: 2, y: 10 }];
+      const resetX = run.mode === "adventure" ? Math.floor(COLS / 2) : 4;
+      const resetY = run.mode === "adventure" ? Math.floor(ROWS / 2) : 10;
+      snake = [{ x: resetX, y: resetY }, { x: resetX - 1, y: resetY }, { x: resetX - 2, y: resetY }];
       dir = { x: 1, y: 0 };
       nextDir = { x: 1, y: 0 };
       showToast("Shield popped! You get one more chance.");

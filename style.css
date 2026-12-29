@@ -305,3 +305,18 @@ body.playing-game .touch-controls button:focus-visible { opacity: .95; }
   body.playing-game .game-layout { grid-template-columns: minmax(0,1fr) 180px; }
   body.playing-game .board-wrap { width: min(100%, calc(100dvh - 58px)); }
 }
+
+/* Adventure now uses a portrait camera window into a larger 60x60 world. */
+body.playing-game .canvas-frame.is-adventure { aspect-ratio: 1.2; }
+body.playing-game .canvas-frame.is-adventure canvas { width: 100%; height: 100%; }
+@media (min-width: 761px) {
+  body.playing-game .board-wrap.is-adventure { width: min(100%, calc((100dvh - 120px) * 1.2)); max-height: none; }
+  body.playing-game .canvas-frame.is-adventure { aspect-ratio: 1.2; }
+}
+@media (max-width: 760px) {
+  body.playing-game .game-layout.is-adventure { justify-content: flex-start; }
+  body.playing-game .board-wrap.is-adventure { width: 100%; height: calc(100dvh - 55px); max-height: none; flex: 0 0 auto; display: flex; flex-direction: column; }
+  body.playing-game .canvas-frame.is-adventure { width: 100%; height: auto; min-height: 0; flex: 1 1 auto; aspect-ratio: auto; }
+  body.playing-game .canvas-frame:not(.is-adventure) { width: min(100vw, calc(100dvh - 70px)); aspect-ratio: 1; align-self: center; }
+  body.playing-game .game-hud { flex: 0 0 43px; }
+}

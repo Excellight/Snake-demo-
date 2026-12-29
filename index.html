@@ -1,16 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" conten pleaset="width=device-width, initial-scale=1">
-  <title>Snake</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="A pocket-sized arcade. Explore five worlds, take on Snake challenges, and make every run count.">
+  <title>Snake Arcade — Play the classics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23181916'/%3E%3Cpath d='M9 12h8v8h8v8h8' fill='none' stroke='%23b6f36a' stroke-width='6'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="canvas"></canvas>
-  <script src="render.js"></script><!-- defines canvas, ctx, draw() -->
-  <script src="input.js"></script><!-- attaches keyboard + touch listeners -->
-  <script src="game.js"></script> <!-- state, loop, boot -->
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" data-page="home" aria-label="Snake Arcade home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">SNAKE<span>ARCADE</span></span>
+      </a>
+      <p class="nav-caption">ARCADE</p>
+      <nav class="primary-nav">
+        <a href="#home" data-page="home"><span class="nav-icon">⌂</span>Home</a>
+        <a href="#play" data-page="play"><span class="nav-icon">▶</span>Play</a>
+        <a href="#worlds" data-page="worlds"><span class="nav-icon">◈</span>Worlds</a>
+        <a href="#modes" data-page="modes"><span class="nav-icon">▦</span>Game modes</a>
+        <a href="#customize" data-page="customize"><span class="nav-icon">✳</span>Customize</a>
+        <button class="mobile-more-nav" data-action="mobile-more"><span class="nav-icon">•••</span>More</button>
+      </nav>
+      <p class="nav-caption nav-caption-lower">YOUR CORNER</p>
+      <nav class="primary-nav">
+        <a href="#achievements" data-page="achievements"><span class="nav-icon">✦</span>Achievements</a>
+        <a href="#stats" data-page="stats"><span class="nav-icon">▤</span>Statistics</a>
+        <a href="#settings" data-page="settings"><span class="nav-icon">⚙</span>Settings</a>
+      </nav>
+      <div class="mobile-more-menu">
+        <a href="#achievements" data-page="achievements"><span>✦</span>Achievements</a>
+        <a href="#stats" data-page="stats"><span>▤</span>Statistics</a>
+        <a href="#settings" data-page="settings"><span>⚙</span>Settings</a>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><span class="avatar" id="sidebar-avatar">P</span><span><b id="sidebar-name">PLAYER ONE</b><small>ARCADE PLAYER</small></span><span class="online-dot"></span></div>
+        <p>LOCAL SAVE · THIS DEVICE</p>
+      </div>
+    </aside>
 
+    <div class="main-column">
+      <header class="topbar">
+        <button class="mobile-brand" data-page="home" aria-label="Snake Arcade home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SNAKE ARCADE</button>
+        <div class="breadcrumbs"><span>ARCADE</span><span class="crumb-slash">/</span><b id="page-label">HOME</b></div>
+        <div class="topbar-right"><span class="save-indicator"><i></i> SAVED LOCALLY</span><button class="icon-button" data-page="settings" aria-label="Settings">⚙</button></div>
+      </header>
+
+      <main id="main-content">
+        <section class="page active" id="page-home" data-title="HOME">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><i></i> YOUR ARCADE, YOUR RULES</span>
+              <h1>ONE MORE<br><span>ROUND.</span></h1>
+              <p>A little pixel nostalgia. A lot of “just one more.” Pick a world, find your rhythm, and see how far you get.</p>
+              <div class="hero-actions"><button class="button button-primary" data-action="quick-play">PLAY NOW <span>↗</span></button><button class="button button-quiet" data-action="continue">CONTINUE <span>→</span></button></div>
+              <div class="hero-footnote"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="muted">or arrow keys to move</span></div>
+            </div>
+            <div class="hero-art" aria-label="Pixel-art snake arcade illustration">
+              <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+              <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span><span class="art-spark spark-three">·</span>
+              <div class="pixel-snake"><span class="snake-head"><i></i><i></i></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="pixel-apple"><i></i></div>
+              <div class="art-note"><span class="live-dot"></span> INSERT COIN <b>♥ ♥ ♥</b></div>
+              <span class="art-label">EST. 1987<br>RE-IMAGINED</span>
+            </div>
+            <div class="hero-index"><span>01</span> / 05 <i></i> GREEN VALLEY</div>
+          </div>
+
+          <div class="section-heading"><div><span class="eyebrow">YOUR ADVENTURE</span><h2>Pick up where you left off</h2></div><button class="text-link" data-page="worlds">ALL WORLDS <span>↗</span></button></div>
+          <div class="world-strip" id="home-worlds"></div>
+          <div class="home-bottom-grid">
+            <article class="panel progress-panel"><div class="panel-heading"><div><span class="eyebrow">PLAYER CARD</span><h3>Your progress</h3></div><button class="small-icon-button" data-page="stats" aria-label="View statistics">↗</button></div><div id="home-progress"></div></article>
+            <article class="panel achievement-panel"><div class="panel-heading"><div><span class="eyebrow">THE WALL OF FAME</span><h3>Recent unlocks</h3></div><button class="small-icon-button" data-page="achievements" aria-label="View achievements">↗</button></div><div id="home-achievements"></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-play" data-title="PLAY">
+          <div class="page-intro"><span class="eyebrow">READY PLAYER ONE?</span><h1>Choose your run.</h1><p>Pick a mode, choose your starting point, and make it count.</p></div>
+          <div class="play-layout">
+            <div class="play-options">
+              <label class="field-label" for="mode-select">GAME MODE</label>
+              <select id="mode-select" class="select-control">
+                <option value="adventure">Adventure — level by level</option><option value="classic">Classic — endless arcade</option><option value="time">Time attack — 60 seconds</option><option value="survival">Survival — speed keeps climbing</option><option value="challenge">Challenge — beat the objective</option>
+              </select>
+              <label class="field-label" for="level-select">STARTING LEVEL</label>
+              <select id="level-select" class="select-control"></select>
+              <div class="selected-mode panel" id="selected-mode-card"></div>
+              <button class="button button-primary button-wide" data-action="start-game">START GAME <span>↗</span></button>
+              <button class="button button-secondary button-wide" data-action="continue">CONTINUE PROGRESS <span>→</span></button>
+            </div>
+            <div class="game-preview panel"><div class="preview-header"><span>PLAYER 01</span><span class="preview-status"><i></i> ARCADE READY</span></div><div class="preview-board"><div class="preview-grid"></div><div class="preview-snake"><i></i><i></i><i></i><i></i></div><span class="preview-food">✦</span><span class="preview-score">008</span></div><div class="preview-footer"><span>↑ W</span><span>← A</span><span>↓ S</span><span>→ D</span><span class="preview-goal">YOUR NEXT HIGH SCORE AWAITS</span></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-worlds" data-title="WORLDS">
+          <div class="page-intro"><span class="eyebrow">FIVE WORLDS. FIFTEEN LEVELS.</span><h1>Choose your world.</h1><p>Every world brings its own pace, palette, and path. Clear all three levels to open the next.</p></div>
+          <div class="world-list" id="world-list"></div>
+        </section>
+
+        <section class="page" id="page-modes" data-title="GAME MODES">
+          <div class="page-intro"><span class="eyebrow">FIND YOUR KIND OF CHAOS</span><h1>Five ways to play.</h1><p>Same snake. Different stakes. Every mode is ready to play.</p></div>
+          <div class="mode-grid" id="mode-grid"></div>
+        </section>
+
+        <section class="page" id="page-customize" data-title="CUSTOMIZE">
+          <div class="page-intro"><span class="eyebrow">MAKE IT YOURS</span><h1>Dress for the run.</h1><p>Pick a colorway for your snake. Some looks are earned, not given.</p></div>
+          <div class="customize-layout"><div class="skin-grid" id="skin-grid"></div><div class="skin-preview panel"><span class="eyebrow">LIVE PREVIEW</span><div class="large-snake" id="skin-preview"></div><h3 id="skin-name">Classic Green</h3><p>Your next run is looking good.</p><span class="skin-equipped" id="skin-equipped">EQUIPPED</span></div></div>
+        </section>
+
+        <section class="page" id="page-achievements" data-title="ACHIEVEMENTS">
+          <div class="page-intro"><span class="eyebrow">THE WALL OF FAME</span><h1>Little victories.</h1><p>Every run leaves a mark. Here are the ones you’ve earned so far.</p></div>
+          <div class="achievement-summary panel" id="achievement-summary"></div><div class="achievement-grid" id="achievement-grid"></div>
+        </section>
+
+        <section class="page" id="page-stats" data-title="STATISTICS">
+          <div class="page-intro"><span class="eyebrow">YOUR ARCADE HISTORY</span><h1>Numbers tell stories.</h1><p>All your runs, apples, and hard-earned milestones in one place.</p></div>
+          <div class="profile-panel panel"><span class="avatar avatar-large" id="profile-avatar">P</span><div><span class="eyebrow">PLAYER PROFILE</span><h2 id="profile-name">PLAYER ONE</h2><p>Local player · Progress stays in this browser</p></div><button class="button button-secondary" data-action="edit-name">EDIT NAME</button></div>
+          <div class="stats-grid" id="stats-grid"></div><div class="stats-lower"><article class="panel"><span class="eyebrow">WORLD PROGRESS</span><h3>Every step counts.</h3><div id="stats-worlds"></div></article><article class="panel"><span class="eyebrow">BEST RUNS</span><h3>Your top scores.</h3><div id="best-scores"></div></article></div>
+        </section>
+
+        <section class="page" id="page-settings" data-title="SETTINGS">
+          <div class="page-intro"><span class="eyebrow">MAKE YOURSELF AT HOME</span><h1>Just how you like it.</h1><p>Your preferences are saved on this device automatically.</p></div>
+          <div class="settings-list panel">
+            <div class="setting-row"><div><b>Sound effects</b><span>Arcade bleeps for apples, wins, and close calls.</span></div><label class="toggle"><input id="sound-toggle" type="checkbox"><span></span></label></div>
+            <div class="setting-row"><div><b>Sound volume</b><span>Control the level of arcade effects.</span></div><input id="volume-range" class="range-control" type="range" min="0" max="100" step="5"></div>
+            <div class="setting-row"><div><b>Reduced motion</b><span>Keep the arcade calm and still.</span></div><label class="toggle"><input id="motion-toggle" type="checkbox"><span></span></label></div>
+            <div class="setting-row"><div><b>Default difficulty</b><span>Adjusts speed and the challenge of new runs.</span></div><select id="difficulty-select" class="select-control select-small"><option value="chill">Chill</option><option value="normal">Arcade</option><option value="spicy">Spicy</option></select></div>
+            <div class="setting-row"><div><b>Player name</b><span>Your name appears on your local player card.</span></div><button class="button button-secondary" data-action="edit-name">CHANGE NAME</button></div>
+          </div>
+          <div class="danger-zone panel"><div><span class="eyebrow">START FRESH</span><h3>Reset your arcade?</h3><p>All scores, levels, skins, and achievements saved in this browser will be erased.</p></div><button class="button button-danger" data-action="reset-progress">RESET PROGRESS</button></div>
+          <p class="privacy-note">Your progress is stored only in this browser’s local storage. It won’t automatically sync across browsers or devices.</p>
+        </section>
+
+        <section class="page game-page" id="page-game" data-title="NOW PLAYING">
+          <div class="game-topline"><button class="text-link" data-action="exit-game">← BACK TO ARCADE</button><span class="game-mode-label" id="game-mode-label">ADVENTURE</span><span class="game-world-label" id="game-world-label">GREEN VALLEY · LEVEL 01</span></div>
+          <div class="game-layout">
+            <div class="board-wrap"><div class="game-hud"><div><span class="eyebrow">SCORE</span><b id="score-display">000</b></div><div class="hud-center"><span class="eyebrow">OBJECTIVE</span><b id="objective-display">COLLECT 5 APPLES</b></div><div class="hud-timer"><span class="eyebrow">BEST</span><b id="best-display">000</b></div></div><div class="canvas-frame"><canvas id="canvas" width="600" height="600" aria-label="Snake Arcade game board"></canvas><div class="game-overlay" id="game-overlay"><div class="overlay-card"><span class="overlay-pixel">✳</span><span class="eyebrow" id="overlay-eyebrow">READY WHEN YOU ARE</span><h2 id="overlay-title">Let’s play.</h2><p id="overlay-copy">Use the arrow keys or WASD to move.</p><button class="button button-primary" data-action="overlay-start" id="overlay-button">START RUN <span>↗</span></button></div></div></div><div class="touch-controls" aria-label="Touch controls"><button data-direction="up" aria-label="Move up">↑</button><div><button data-direction="left" aria-label="Move left">←</button><button data-direction="down" aria-label="Move down">↓</button><button data-direction="right" aria-label="Move right">→</button></div></div></div>
+            <aside class="game-side"><div class="panel run-panel"><span class="eyebrow">THIS RUN</span><h3 id="run-title">Green Valley</h3><p id="run-description">A quiet place to find your rhythm.</p><div class="run-metric"><span>APPLES</span><b id="apples-display">0 / 5</b></div><div class="run-metric"><span>LEVEL</span><b id="level-display">01</b></div><div class="run-metric" id="timer-row"><span>TIME LEFT</span><b id="timer-display">1:00</b></div><div class="run-metric"><span>POWER-UP</span><b id="power-display">NONE</b></div></div><div class="game-actions"><button class="button button-secondary button-wide" data-action="pause-game" id="pause-button">Ⅱ &nbsp; PAUSE</button><button class="button button-quiet button-wide" data-action="restart-game">↻ &nbsp; RESTART RUN</button></div><div class="game-tip"><span>TIP FROM THE ARCADE</span><p id="game-tip">Plan your next turn before the corner.</p></div></aside>
+          </div>
+        </section>
+      </main>
+      <footer class="footer"><span>MADE FOR THE LOVE OF ONE MORE ROUND.</span><span>NO COINS REQUIRED <i>✳</i></span></footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="name-dialog" class="name-dialog"><form method="dialog"><span class="eyebrow">PLAYER PROFILE</span><h2>What should we call you?</h2><label for="name-input">DISPLAY NAME</label><input id="name-input" maxlength="18" autocomplete="nickname" placeholder="PLAYER ONE"><div><button class="button button-quiet" value="cancel">CANCEL</button><button class="button button-primary" id="save-name" value="save">SAVE NAME</button></div></form></dialog>
+  <script src="render.js" defer></script>
+  <script src="input.js" defer></script>
+  <script src="game.js" defer></script>
 </body>
 </html>

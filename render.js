@@ -1,87 +1,94 @@
-// render.js — canvas setup and all drawing code
-// Reads globals defined in game.js: CELL, COLS, ROWS, snake, food, score, best, phase
+// Canvas renderer shared by every Snake Arcade mode.
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d", { alpha: false });
+const CELL = 30;
 
-var canvas = document.getElementById('canvas');
-var ctx    = canvas.getContext('2d');
+function drawGame() {
+  if (!canvas || !ctx || !snake) return;
+  const world = getCurrentWorld();
+  const palette = world.palette;
+  ctx.fillStyle = palette.board;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-var COLORS = {
-  bg:        '#1a1a2e',
-  grid:      '#16213e',
-  snakeHead: '#56ef83',
-  snakeBody: '#2ecc71',
-  food:      '#e74c3c',
-  text:      '#ffffff',
-  dimText:   'rgba(255,255,255,0.5)',
-  overlay:   'rgba(0,0,0,0.55)',
-};
-
-function cell(x, y, color) {
-  var pad = 1;
-  ctx.fillStyle = color;
-  ctx.fillRect(x * CELL + pad, y * CELL + pad, CELL - pad * 2, CELL - pad * 2);
-}
-
-function draw() {
-  var W = canvas.width, H = canvas.height;
-
-  ctx.fillStyle = COLORS.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  // Subtle grid
-  ctx.strokeStyle = COLORS.grid;
-  ctx.lineWidth = 0.5;
-  for (var x = 0; x <= COLS; x++) {
-    ctx.beginPath(); ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, H); ctx.stroke();
-  }
-  for (var y = 0; y <= ROWS; y++) {
-    ctx.beginPath(); ctx.moveTo(0, y * CELL); ctx.lineTo(W, y * CELL); ctx.stroke();
+  ctx.strokeStyle = palette.grid;
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= COLS; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * CELL + 0.5, 0);
+    ctx.lineTo(i * CELL + 0.5, canvas.height);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, i * CELL + 0.5);
+    ctx.lineTo(canvas.width, i * CELL + 0.5);
+    ctx.stroke();
   }
 
-  // Food (circle)
-  ctx.fillStyle = COLORS.food;
-  ctx.beginPath();
-  ctx.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, CELL / 2 - 2, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Snake
-  snake.forEach(function(s, i) {
-    cell(s.x, s.y, i === 0 ? COLORS.snakeHead : COLORS.snakeBody);
+  obstacles.forEach(({ x, y }, i) => {
+    ctx.fillStyle = i % 2 ? palette.wallAlt : palette.wall;
+    ctx.fillRect(x * CELL + 2, y * CELL + 2, CELL - 4, CELL - 4);
+    ctx.fillStyle = palette.wallLight;
+    ctx.fillRect(x * CELL + 4, y * CELL + 4, CELL - 8, 3);
   });
 
-  // Score
-  var fontSize = Math.max(12, CELL * 0.8);
-  ctx.font = 'bold ' + fontSize + 'px monospace';
-  ctx.fillStyle = COLORS.dimText;
-  ctx.textAlign = 'right';
-  ctx.fillText(score, W - CELL * 0.5, CELL * 1.2);
-  if (best) {
-    ctx.font = Math.max(10, CELL * 0.6) + 'px monospace';
-    ctx.fillText('best ' + best, W - CELL * 0.5, CELL * 2.0);
-  }
-  ctx.textAlign = 'left';
-
-  if (phase === 'idle') {
-    drawOverlay('SNAKE', 'swipe or press  ← ↑ → ↓  to start');
-  } else if (phase === 'dead') {
-    drawOverlay('GAME OVER', 'score ' + score + '   tap or press arrow to play again');
-  }
+  if (food) drawCollectible(food);
+  snake.forEach((segment, i) => {
+    const color = i === 0 ? getSkin().color : getSkin().color;
+    const inset = i === 0 ? 3 : 4;
+    ctx.fillStyle = color;
+    ctx.fillRect(segment.x * CELL + inset, segment.y * CELL + inset, CELL - inset * 2, CELL - inset * 2);
+    if (i > 0) {
+      ctx.fillStyle = "rgba(255,255,255,.13)";
+      ctx.fillRect(segment.x * CELL + inset + 3, segment.y * CELL + inset + 3, CELL - inset * 2 - 6, 3);
+    } else {
+      drawSnakeEyes(segment);
+    }
+  });
 }
 
-function drawOverlay(title, sub) {
-  var W = canvas.width, H = canvas.height;
-  var titleSize = Math.max(20, CELL * 1.6);
-  var subSize   = Math.max(11, CELL * 0.65);
+function drawSnakeEyes(head) {
+  const eye = 3;
+  const points = dir.x === 1 ? [[21, 8], [21, 19]]
+    : dir.x === -1 ? [[6, 8], [6, 19]]
+      : dir.y === -1 ? [[8, 6], [19, 6]] : [[8, 21], [19, 21]];
+  ctx.fillStyle = "#182017";
+  points.forEach(([x, y]) => ctx.fillRect(head.x * CELL + x, head.y * CELL + y, eye, eye));
+}
 
-  ctx.fillStyle = COLORS.overlay;
-  ctx.fillRect(0, 0, W, H);
-
-  ctx.textAlign = 'center';
-  ctx.font = 'bold ' + titleSize + 'px monospace';
-  ctx.fillStyle = COLORS.text;
-  ctx.fillText(title, W / 2, H / 2 - titleSize * 0.6);
-
-  ctx.font = subSize + 'px monospace';
-  ctx.fillStyle = COLORS.dimText;
-  ctx.fillText(sub, W / 2, H / 2 + subSize * 1.4);
-  ctx.textAlign = 'left';
+function drawCollectible(item) {
+  const cx = item.x * CELL + CELL / 2;
+  const cy = item.y * CELL + CELL / 2;
+  const pulse = 1 + Math.sin(Date.now() / 170) * 0.07;
+  if (item.type === "apple") {
+    ctx.fillStyle = "#ff8069";
+    ctx.beginPath();
+    ctx.arc(cx, cy + 2, 9 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#c55247";
+    ctx.fillRect(cx - 2, cy - 9, 4, 3);
+    ctx.fillStyle = "#b6f36a";
+    ctx.fillRect(cx + 2, cy - 10, 5, 2);
+  } else {
+    const styles = {
+      golden: ["#ffd36a", "✦"],
+      speed: ["#71d9ff", "»"],
+      slow: ["#c59bff", "◷"],
+      shield: ["#84edc0", "◇"],
+      bonus: ["#ff94cb", "+"],
+    };
+    const [color, glyph] = styles[item.type] || styles.bonus;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 10 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#162016";
+    ctx.font = "bold 12px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(glyph, cx, cy + 1);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+  }
 }

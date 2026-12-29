@@ -1,53 +1,47 @@
-// input.js — keyboard and touch/swipe input
-// canvas is defined in render.js (loaded before this file)
-// dir, nextDir, phase, start are defined in game.js (loaded after this file)
+// Keyboard, swipe, and touch-pad controls.
+const keyDirections = {
+  ArrowUp: "up", w: "up", W: "up",
+  ArrowDown: "down", s: "down", S: "down",
+  ArrowLeft: "left", a: "left", A: "left",
+  ArrowRight: "right", d: "right", D: "right",
+};
 
-// ── Keyboard ──────────────────────────────────────────────────────────────
-
-var KEY_MAP = { 37: 'left', 38: 'up', 39: 'right', 40: 'down' };
-
-document.addEventListener('keydown', function(e) {
-  var action = KEY_MAP[e.keyCode];
-  if (!action) return;
-  e.preventDefault();
-
-  if (phase !== 'running') { start(); return; }
-
-  if (action === 'left'  && dir.x === 0) nextDir = { x: -1, y:  0 };
-  if (action === 'right' && dir.x === 0) nextDir = { x:  1, y:  0 };
-  if (action === 'up'    && dir.y === 0) nextDir = { x:  0, y: -1 };
-  if (action === 'down'  && dir.y === 0) nextDir = { x:  0, y:  1 };
+document.addEventListener("keydown", (event) => {
+  const direction = keyDirections[event.key];
+  if (!direction || !isGamePageOpen()) return;
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
+  event.preventDefault();
+  if (event.key === " " && gamePhase === "running") {
+    togglePause();
+    return;
+  }
+  requestDirection(direction);
 });
 
-// ── Touch / swipe ─────────────────────────────────────────────────────────
+document.addEventListener("keydown", (event) => {
+  if (event.code !== "Space" || !isGamePageOpen()) return;
+  event.preventDefault();
+  togglePause();
+});
 
-var touchStart = null;
+let swipeStart = null;
+canvas.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "mouse") return;
+  swipeStart = { x: event.clientX, y: event.clientY };
+});
 
-canvas.addEventListener('touchstart', function(e) {
-  e.preventDefault();
-  var t = e.touches[0];
-  touchStart = { x: t.clientX, y: t.clientY };
-}, { passive: false });
+canvas.addEventListener("pointerup", (event) => {
+  if (!swipeStart) return;
+  const dx = event.clientX - swipeStart.x;
+  const dy = event.clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 14) return;
+  requestDirection(Math.abs(dx) > Math.abs(dy)
+    ? (dx > 0 ? "right" : "left")
+    : (dy > 0 ? "down" : "up"));
+});
 
-canvas.addEventListener('touchend', function(e) {
-  e.preventDefault();
-  if (!touchStart) return;
-
-  var t  = e.changedTouches[0];
-  var dx = t.clientX - touchStart.x;
-  var dy = t.clientY - touchStart.y;
-  touchStart = null;
-
-  if (phase !== 'running') { start(); return; }
-
-  // Ignore taps — require a real swipe
-  if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-
-  if (Math.abs(dx) > Math.abs(dy)) {
-    if (dx > 0 && dir.x === 0) nextDir = { x:  1, y: 0 };
-    if (dx < 0 && dir.x === 0) nextDir = { x: -1, y: 0 };
-  } else {
-    if (dy > 0 && dir.y === 0) nextDir = { x: 0, y:  1 };
-    if (dy < 0 && dir.y === 0) nextDir = { x: 0, y: -1 };
-  }
-}, { passive: false });
+document.querySelector(".touch-controls").addEventListener("click", (event) => {
+  const control = event.target.closest("[data-direction]");
+  if (control) requestDirection(control.dataset.direction);
+});

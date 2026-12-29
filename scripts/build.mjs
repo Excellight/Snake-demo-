@@ -8,4 +8,5 @@ await mkdir(output, { recursive: true });
 for (const file of files) {
   await cp(new URL(`../${file}`, import.meta.url), new URL(file, output));
 }
-console.log(`Built Snake Arcade into ${output.pathname}`);
+await cp(new URL("../assets/", import.meta.url), new URL("assets/", output), { recursive: true });
+console.log(`Built Green Loop into ${output.pathname}`);

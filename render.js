@@ -32,9 +32,15 @@ function drawGame() {
   const adventure = Boolean(run && run.mode === "adventure");
   const targetColumns = adventure ? 20 : 20;
   const targetRows = adventure ? 28 : 20;
-  renderScale = Math.max(1, Math.min(canvas.width / targetColumns, canvas.height / targetRows));
-  const viewColumns = canvas.width / renderScale;
-  const viewRows = canvas.height / renderScale;
+  // CELL is the size of one world tile in drawing units. Include it when
+  // calculating the camera scale; otherwise the world is drawn far outside
+  // the canvas (the game still runs, but the player sees a blank board).
+  renderScale = Math.max(0.01, Math.min(
+    canvas.width / (targetColumns * CELL),
+    canvas.height / (targetRows * CELL)
+  ));
+  const viewColumns = canvas.width / (renderScale * CELL);
+  const viewRows = canvas.height / (renderScale * CELL);
 
   const head = snake[0] || { x: COLS / 2, y: ROWS / 2 };
   cameraX = adventure ? head.x + 0.5 - viewColumns / 2 : (COLS - viewColumns) / 2;
@@ -45,7 +51,11 @@ function drawGame() {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = palette.board;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.setTransform(renderScale, 0, 0, renderScale, -cameraX * renderScale, -cameraY * renderScale);
+  ctx.setTransform(
+    renderScale, 0, 0, renderScale,
+    -cameraX * CELL * renderScale,
+    -cameraY * CELL * renderScale
+  );
 
   ctx.strokeStyle = palette.grid;
   ctx.lineWidth = 1 / renderScale;
@@ -63,7 +73,7 @@ function drawGame() {
   // Adventure's true world boundary is drawn only when it enters the camera view.
   if (adventure) {
     ctx.strokeStyle = palette.wallLight;
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3 / renderScale;
     ctx.strokeRect(1.5, 1.5, COLS * CELL - 3, ROWS * CELL - 3);
   }
 

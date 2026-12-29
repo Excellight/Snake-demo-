@@ -48,7 +48,7 @@ function freshProfile() {
     unlockedSkins: ["classic"], selectedSkin: "classic", achievements: [],
     survivalBest: 0, challengeWins: 0, bestByMode: {},
     settings: {
-      sound: false, volume: 35, reducedMotion: false, difficulty: "normal",
+      sound: false, volume: 35, reducedMotion: false, difficulty: "normal", appearance: "day",
       touchControls: true, swipeControls: true, controlSize: 46, controlOpacity: 28,
       controlPositions: { up: { x: 82, y: 68 }, left: { x: 72, y: 80 }, right: { x: 92, y: 80 }, down: { x: 82, y: 92 } },
     },
@@ -202,6 +202,8 @@ function renderProfileBits() {
 
 function renderHome() {
   renderProfileBits();
+  applyAppearance();
+  renderHomeModes();
   const continueButton = document.querySelector(".hero-actions [data-action='continue']");
   continueButton.hidden = profile.gamesPlayed === 0 && profile.completedLevels.length === 0;
   const container = document.getElementById("home-worlds");
@@ -221,6 +223,26 @@ function renderHome() {
   document.getElementById("home-achievements").innerHTML = achievement
     ? `<div class="recent-achievement"><span class="achievement-icon">${achievement.icon}</span><div><b>${achievement.name}</b><small>${achievement.detail}</small></div></div>`
     : `<div class="recent-achievement"><span class="achievement-icon locked">✦</span><div><b>Your first achievement awaits</b><small>Play a run to start your collection.</small></div></div>`;
+}
+
+function renderHomeModes() {
+  const container = document.getElementById("home-mode-grid");
+  if (!container) return;
+  const accents = { adventure: "#b8ef75", classic: "#79c8ff", time: "#c59cff", survival: "#ffb56e", challenge: "#ff83a5" };
+  container.innerHTML = Object.entries(modeInfo).map(([id, mode]) => `<article class="world-mode-card" style="--mode-accent:${accents[id]}">
+    <div class="world-mode-card-top"><span class="world-mode-symbol">${mode.symbol}</span><span class="world-mode-tag">${mode.tag}</span></div>
+    <h3>${mode.title}</h3><p>${mode.description}</p>
+    <button class="button mode-enter-button" data-mode="${id}">ENTER ${mode.title.toUpperCase()} <span>↗</span></button>
+  </article>`).join("");
+}
+
+function applyAppearance() {
+  const appearance = profile.settings.appearance === "night" ? "night" : "day";
+  document.documentElement.dataset.appearance = appearance;
+  const selector = document.getElementById("appearance-select");
+  if (selector) selector.value = appearance;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = appearance === "night" ? "#101c2b" : "#18351f";
 }
 
 function renderPlay() {
@@ -313,6 +335,7 @@ function renderStats() {
 
 function renderSettings() {
   renderProfileBits();
+  applyAppearance();
   document.getElementById("volume-range").value = profile.settings.volume;
   document.getElementById("difficulty-select").value = profile.settings.difficulty;
   document.getElementById("touch-controls-toggle").checked = profile.settings.touchControls !== false;
@@ -721,6 +744,7 @@ document.addEventListener("click", (event) => {
   const actionElement = event.target.closest("[data-action]");
   if (actionElement) {
     const action = actionElement.dataset.action;
+    if (action === "explore-modes") document.getElementById("home-modes")?.scrollIntoView({ behavior: profile.settings.reducedMotion ? "instant" : "smooth", block: "start" });
     if (action === "quick-play") startGame({ mode: "adventure", level: currentLevelIndex() });
     if (action === "continue") startGame(profile.lastRun);
     if (action === "start-game") startGame();
@@ -769,6 +793,11 @@ document.getElementById("mode-select").addEventListener("change", (event) => {
 document.getElementById("level-select").addEventListener("change", (event) => {
   profile.lastRun.level = Number(event.target.value);
   saveProfile();
+});
+document.getElementById("appearance-select").addEventListener("change", (event) => {
+  profile.settings.appearance = event.target.value === "night" ? "night" : "day";
+  saveProfile();
+  applyAppearance();
 });
 document.getElementById("sound-toggle").addEventListener("change", (event) => {
   profile.settings.sound = event.target.checked;

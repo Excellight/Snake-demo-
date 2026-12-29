@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10110f">
-  <meta name="description" content="A pocket-sized arcade. Explore five worlds, take on Snake challenges, and make every run count.">
-  <title>Snake Arcade — Play the classics</title>
+  <meta name="theme-color" content="#18351f">
+  <meta name="description" content="Enter Green Loop, an immersive Snake Arcade world. Explore new worlds, choose your game mode, and make every run count.">
+  <title>Green Loop — Snake Arcade</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23181916'/%3E%3Cpath d='M9 12h8v8h8v8h8' fill='none' stroke='%23b6f36a' stroke-width='6'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#home" data-page="home" aria-label="Snake Arcade home">
+      <a class="brand" href="#home" data-page="home" aria-label="Green Loop home">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="brand-name">SNAKE<span>ARCADE</span></span>
+        <span class="brand-name">GREEN LOOP<span>SNAKE ARCADE</span></span>
       </a>
       <p class="nav-caption">ARCADE</p>
       <nav class="primary-nav">
@@ -44,38 +44,48 @@
 
     <div class="main-column">
       <header class="topbar">
-        <button class="mobile-brand" data-page="home" aria-label="Snake Arcade home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SNAKE ARCADE</button>
+        <button class="mobile-brand" data-page="home" aria-label="Green Loop home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>GREEN LOOP</button>
         <div class="breadcrumbs"><span>ARCADE</span><span class="crumb-slash">/</span><b id="page-label">HOME</b></div>
         <div class="topbar-right"><span class="save-indicator"><i></i> SAVED LOCALLY</span><button class="icon-button" data-page="settings" aria-label="Settings">⚙</button></div>
       </header>
 
       <main id="main-content">
-        <section class="page active" id="page-home" data-title="HOME">
-          <div class="hero">
-            <div class="hero-copy">
-              <span class="eyebrow"><i></i> YOUR ARCADE, YOUR RULES</span>
-              <h1>ONE MORE<br><span>ROUND.</span></h1>
-              <p>A little pixel nostalgia. A lot of “just one more.” Pick a world, find your rhythm, and see how far you get.</p>
-              <div class="hero-actions"><button class="button button-primary" data-action="quick-play">PLAY NOW <span>↗</span></button><button class="button button-quiet" data-action="continue">CONTINUE <span>→</span></button></div>
-              <div class="hero-footnote"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="muted">or arrow keys to move</span></div>
+        <section class="page active home-page" id="page-home" data-title="HOME">
+          <section class="greenloop-hero" aria-label="Green Loop world introduction">
+            <div class="greenloop-hero-scene" aria-hidden="true"></div>
+            <div class="world-sign">
+              <span class="sign-kicker">WELCOME TO YOUR WORLD</span>
+              <h1>GREEN <span>LOOP</span></h1>
+              <span class="sign-subtitle">SNAKE ARCADE</span>
+              <span class="sign-vine sign-vine-left">❧</span><span class="sign-vine sign-vine-right">❧</span>
             </div>
-            <div class="hero-art" aria-label="Pixel-art snake arcade illustration">
-              <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-              <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span><span class="art-spark spark-three">·</span>
-              <div class="pixel-snake"><span class="snake-head"><i></i><i></i></span><span></span><span></span><span></span><span></span><span></span></div>
-              <div class="pixel-apple"><i></i></div>
-              <div class="art-note"><span class="live-dot"></span> INSERT COIN <b>♥ ♥ ♥</b></div>
-              <span class="art-label">EST. 1987<br>RE-IMAGINED</span>
+            <div class="greenloop-intro">
+              <span class="eyebrow"><i></i> PLAY · EXPLORE · DISCOVER</span>
+              <h2>Your world.<br><span>Your game.</span></h2>
+              <p>Follow the winding paths, discover new places, and see how far your next run takes you.</p>
+              <div class="hero-actions">
+                <button class="button button-primary" data-action="explore-modes">EXPLORE GAME MODES <span>↘</span></button>
+                <button class="button button-quiet" data-action="continue">CONTINUE <span>→</span></button>
+              </div>
             </div>
-            <div class="hero-index"><span>01</span> / 05 <i></i> GREEN VALLEY</div>
-          </div>
+            <div class="scene-snake" aria-hidden="true"><span class="scene-snake-head"><i></i><i></i></span><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="scene-location"><span class="location-dot"></span> WORLD 01 <b>GREEN VALLEY</b></div>
+            <a class="scroll-cue" href="#home-modes"><span>SCROLL TO EXPLORE</span><i>↓</i></a>
+          </section>
 
-          <div class="section-heading"><div><span class="eyebrow">YOUR ADVENTURE</span><h2>Pick up where you left off</h2></div><button class="text-link" data-page="worlds">ALL WORLDS <span>↗</span></button></div>
-          <div class="world-strip" id="home-worlds"></div>
-          <div class="home-bottom-grid">
-            <article class="panel progress-panel"><div class="panel-heading"><div><span class="eyebrow">PLAYER CARD</span><h3>Your progress</h3></div><button class="small-icon-button" data-page="stats" aria-label="View statistics">↗</button></div><div id="home-progress"></div></article>
-            <article class="panel achievement-panel"><div class="panel-heading"><div><span class="eyebrow">THE WALL OF FAME</span><h3>Recent unlocks</h3></div><button class="small-icon-button" data-page="achievements" aria-label="View achievements">↗</button></div><div id="home-achievements"></div></article>
-          </div>
+          <section class="home-modes-section" id="home-modes">
+            <div class="section-heading home-section-heading"><div><span class="eyebrow">FIND YOUR PATH</span><h2>Choose your way to play</h2><p>Five different experiences. One world to begin in.</p></div><button class="text-link" data-page="modes">ALL MODE DETAILS <span>↗</span></button></div>
+            <div class="home-mode-grid" id="home-mode-grid"></div>
+          </section>
+
+          <section class="home-worlds-section">
+            <div class="section-heading"><div><span class="eyebrow">BEYOND THE VALLEY</span><h2>Worlds waiting to be discovered</h2></div><button class="text-link" data-page="worlds">EXPLORE WORLDS <span>↗</span></button></div>
+            <div class="world-strip" id="home-worlds"></div>
+            <div class="home-bottom-grid">
+              <article class="panel progress-panel"><div class="panel-heading"><div><span class="eyebrow">PLAYER CARD</span><h3>Your progress</h3></div><button class="small-icon-button" data-page="stats" aria-label="View statistics">↗</button></div><div id="home-progress"></div></article>
+              <article class="panel achievement-panel"><div class="panel-heading"><div><span class="eyebrow">THE WALL OF FAME</span><h3>Recent unlocks</h3></div><button class="small-icon-button" data-page="achievements" aria-label="View achievements">↗</button></div><div id="home-achievements"></div></article>
+            </div>
+          </section>
         </section>
 
         <section class="page" id="page-play" data-title="PLAY">
@@ -145,6 +155,7 @@
             <p class="control-note">Keyboard controls (Arrow keys and WASD) remain available on computers. Your touch-control preferences are saved on this device.</p>
           </section>
           <div class="settings-list panel">
+            <div class="setting-row"><div><b>World lighting</b><span>Choose the Green Valley atmosphere.</span></div><select id="appearance-select" class="select-control select-small"><option value="day">Daytime</option><option value="night">Nighttime</option></select></div>
             <div class="setting-row"><div><b>Sound effects</b><span>Arcade bleeps for apples, wins, and close calls.</span></div><label class="toggle"><input id="sound-toggle" type="checkbox"><span></span></label></div>
             <div class="setting-row"><div><b>Sound volume</b><span>Control the level of arcade effects.</span></div><input id="volume-range" class="range-control" type="range" min="0" max="100" step="5"></div>
             <div class="setting-row"><div><b>Reduced motion</b><span>Keep the arcade calm and still.</span></div><label class="toggle"><input id="motion-toggle" type="checkbox"><span></span></label></div>

@@ -1,8 +1,8 @@
-🐍 Snake Arcade
+🌿 Green Loop — Snake Arcade
 
 A classic game, with a little more adventure.
 
-Welcome to Snake Arcade! This is my take on the classic Snake game, but with more to explore than just moving around an empty board, eating apples, and trying not to hit yourself.
+Welcome to Green Loop! This is my take on the classic Snake game, but with more to explore than just moving around an empty board, eating apples, and trying not to hit yourself.
 
 I've expanded the game with different worlds, maps, levels, challenges, collectibles, and customization options to make every round a little more interesting.
 
@@ -64,11 +64,11 @@ You don't have to stick with the default snake. Choose from seven available skin
 
 You can also explore achievements and unlock additional rewards as you progress.
 
-📱 Play Snake Arcade
+📱 Play Green Loop
 
 You can play directly in your browser without creating an account or installing anything.
 
-"Play Snake Arcade" (https://excellight.github.io/Snake-demo-/)
+"Play Green Loop" (https://excellight.github.io/Snake-demo-/)
 
 The game is designed to work on both mobile devices and computers.
 
@@ -82,7 +82,7 @@ One thing to keep in mind: progress is stored locally, so it doesn't automatical
 
 🛠️ Want to run or improve it?
 
-Snake Arcade is built with HTML, CSS, JavaScript, and the Canvas API.
+Green Loop is built with HTML, CSS, JavaScript, and the Canvas API.
 
 If you'd like to explore the code, run it locally, suggest improvements, or contribute to the project:
 
@@ -115,4 +115,4 @@ Suggestions, feedback, and contributions are welcome.
 
 ---
 
-Thanks for checking out Snake Arcade. Have fun, and see how far you can go! 🐍
+Thanks for exploring Green Loop. Have fun, and see how far you can go! 🐍

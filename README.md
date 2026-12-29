@@ -1,39 +1,118 @@
-# Snake Arcade
+🐍 Snake Arcade
 
-A polished, responsive Snake arcade built with browser-native HTML, CSS, Canvas, and JavaScript. It is a static site: there is no server, database, build dependency, or account required at runtime.
+A classic game, with a little more adventure.
 
-## Play locally
+Welcome to Snake Arcade! This is my take on the classic Snake game, but with more to explore than just moving around an empty board, eating apples, and trying not to hit yourself.
 
-- Open `index.html` directly in a modern browser, or serve the project directory with any static file server.
-- For example, with Python: `python3 -m http.server 8000`, then open `http://localhost:8000`.
-- Use arrow keys or WASD on desktop. Swipe on the board or use the on-screen D-pad on touch devices. Press Space to pause or resume.
+I've expanded the game with different worlds, maps, levels, challenges, collectibles, and customization options to make every round a little more interesting.
 
-## Build
+Whether you want to play casually, beat your previous high score, or work your way through different levels, there's something to enjoy.
 
-Node.js 20 or newer is used only to assemble the static production folder. No npm packages are required.
+🎮 What can you do in Snake Arcade?
 
-```sh
+There's more than one way to play.
+
+- Explore different worlds: Travel through five themed worlds, each with its own maps, obstacles, and challenges.
+- Progress through levels: Complete levels, reach targets, and unlock new stages as you play.
+- Try different game modes: Choose from Adventure, Classic, Time Attack, Survival, and Challenge modes.
+- Customize your snake: Choose from different colours and skins, including unlockable options.
+- Collect different items: Find regular apples, golden apples, bonus collectibles, and special power-ups.
+- Earn achievements: Complete challenges, reach milestones, and unlock rewards.
+- Track your progress: Keep an eye on your scores, completed levels, achievements, and personal bests.
+
+🌍 Explore the worlds
+
+There are five worlds to discover, each with three levels:
+
+1. Green Valley – A good place to start and get comfortable with the game.
+2. Desert Kingdom – A new environment with more challenging obstacles.
+3. Frozen Lands – Navigate through tighter spaces and trickier paths.
+4. Neon City – A futuristic world with more advanced challenges.
+5. Shadow Realm – The final world, designed to test your skills.
+
+As you complete levels, you unlock more of the game.
+
+🕹️ How to play
+
+The idea is simple: control your snake, collect food, grow longer, and avoid collisions.
+
+On a computer:
+
+- Use the arrow keys or W, A, S, D to move.
+- Press Space to pause or resume.
+
+On a phone or tablet:
+
+- Swipe in the direction you want your snake to move.
+- You can also use the on-screen directional controls.
+
+Collect apples to earn points and complete level objectives. Watch out for obstacles, especially as the difficulty increases.
+
+⭐ Game modes
+
+Not every game has to be the same. Choose the experience you want:
+
+- Adventure: Work through different worlds and levels.
+- Classic: Enjoy the traditional Snake experience.
+- Time Attack: Score as much as possible before time runs out.
+- Survival: See how long you can stay alive.
+- Challenge: Take on specific objectives and test your skills.
+
+🎨 Make it yours
+
+You don't have to stick with the default snake. Choose from seven available skins and personalize your gameplay.
+
+You can also explore achievements and unlock additional rewards as you progress.
+
+📱 Play Snake Arcade
+
+You can play directly in your browser without creating an account or installing anything.
+
+"Play Snake Arcade" (YOUR-GITHUB-PAGES-LINK)
+
+The game is designed to work on both mobile devices and computers.
+
+💾 Your progress
+
+Your scores, settings, unlocked levels, and achievements are saved automatically in your browser.
+
+You can close the game and come back later using the same browser and device.
+
+One thing to keep in mind: progress is stored locally, so it doesn't automatically sync between different devices or browsers.
+
+🛠️ Want to run or improve it?
+
+Snake Arcade is built with HTML, CSS, JavaScript, and the Canvas API.
+
+If you'd like to explore the code, run it locally, suggest improvements, or contribute to the project:
+
+1. Clone or download the repository.
+2. Open the project folder.
+3. Open "index.html" in a modern browser.
+
+For the production build, you'll need Node.js 20 or newer. No additional npm packages are required.
+
+Run:
+
 npm run build
-```
 
-The output is written to `dist/`. The page and all scripts use relative URLs, so the build works from a GitHub Pages project path as well as a root domain. `dist/` is generated and is not committed.
+The generated production files will be available in the "dist/" folder.
 
-## Deploy to GitHub Pages
+You can also fork the repository and experiment with new maps, game modes, skins, challenges, or other ideas.
 
-1. Push the repository to GitHub (the default deployment workflow expects the `main` branch).
-2. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. Push to `main`, or start **Deploy Snake Arcade to GitHub Pages** from the **Actions** tab. The workflow builds `dist/` and publishes it.
-4. Open the Pages URL shown in the workflow deployment or in **Settings → Pages**.
+💡 Ideas for improvement
 
-The workflow needs the repository’s Pages and Actions permissions; an organization may need to allow GitHub Actions deployments. The site does not use a server, paid service, or external runtime asset.
+There is always room to make the game better. Some things I'd love to explore in the future include:
 
-## What’s in the arcade
+- More worlds, maps, and level designs.
+- Additional snake skins and customization options.
+- More challenges and collectibles.
+- Better animations and visual effects.
+- An installable mobile experience (PWA).
+- Online leaderboards and multiplayer gameplay.
 
-- Home dashboard, play setup, world map, mode selection, customization, achievements, statistics, and settings.
-- Five themed worlds with three progressively unlocked levels apiece and obstacle layouts.
-- Adventure, Classic, Time Attack, Survival, and Challenge game modes.
-- Canvas Snake with collision and growth rules, pause/restart, keyboard/swipe/D-pad input, and apple, golden, bonus, speed, slow-motion, and shield collectibles.
-- Seven snake skins, achievement rewards, local profile, saved settings, and best scores.
-- Optional synthesized sound effects; effects are silent until enabled. Background music is not included.
+Suggestions, feedback, and contributions are welcome.
 
-Progress and preferences are stored in this browser’s `localStorage`; they do not sync across devices and can be removed by clearing browser storage. Resetting progress in Settings permanently clears this browser’s arcade save after confirmation.
+---
+
+Thanks for checking out Snake Arcade. Have fun, and see how far you can go! 🐍

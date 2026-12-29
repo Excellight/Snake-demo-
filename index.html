@@ -124,6 +124,26 @@
 
         <section class="page" id="page-settings" data-title="SETTINGS">
           <div class="page-intro"><span class="eyebrow">MAKE YOURSELF AT HOME</span><h1>Just how you like it.</h1><p>Your preferences are saved on this device automatically.</p></div>
+          <section class="control-settings panel" aria-labelledby="control-settings-title">
+            <div class="control-settings-heading"><div><span class="eyebrow">PLAY YOUR WAY</span><h2 id="control-settings-title">Control layout</h2><p>Choose how you steer, then arrange the on-screen buttons to feel natural.</p></div></div>
+            <div class="control-options">
+              <label class="control-option"><span><b>On-screen arrow pad</b><small>Show or hide the floating directional buttons.</small></span><input id="touch-controls-toggle" type="checkbox"></label>
+              <label class="control-option"><span><b>Swipe on the board</b><small>Swipe in the direction you want the snake to move.</small></span><input id="swipe-controls-toggle" type="checkbox"></label>
+            </div>
+            <div class="control-editor-head"><div><b>Arrange your buttons</b><small>Drag each arrow anywhere inside the preview.</small></div><button class="button button-quiet" id="reset-control-layout" type="button">RESET LAYOUT</button></div>
+            <div class="control-preview" id="control-preview" aria-label="Draggable preview of the on-screen controls">
+              <span class="preview-hint">GAME SCREEN PREVIEW · DRAG THE ARROWS</span>
+              <button class="preview-direction" data-preview-direction="up" type="button" aria-label="Move up">↑</button>
+              <button class="preview-direction" data-preview-direction="left" type="button" aria-label="Move left">←</button>
+              <button class="preview-direction" data-preview-direction="right" type="button" aria-label="Move right">→</button>
+              <button class="preview-direction" data-preview-direction="down" type="button" aria-label="Move down">↓</button>
+            </div>
+            <div class="control-sliders">
+              <label><span>Button size <b id="control-size-value">46 px</b></span><input id="control-size-range" type="range" min="32" max="72" step="2"></label>
+              <label><span>Transparency <b id="control-opacity-value">28%</b></span><input id="control-opacity-range" type="range" min="10" max="75" step="1"></label>
+            </div>
+            <p class="control-note">Keyboard controls (Arrow keys and WASD) remain available on computers. Your touch-control preferences are saved on this device.</p>
+          </section>
           <div class="settings-list panel">
             <div class="setting-row"><div><b>Sound effects</b><span>Arcade bleeps for apples, wins, and close calls.</span></div><label class="toggle"><input id="sound-toggle" type="checkbox"><span></span></label></div>
             <div class="setting-row"><div><b>Sound volume</b><span>Control the level of arcade effects.</span></div><input id="volume-range" class="range-control" type="range" min="0" max="100" step="5"></div>
@@ -138,7 +158,7 @@
         <section class="page game-page" id="page-game" data-title="NOW PLAYING">
           <div class="game-topline"><button class="text-link" data-action="exit-game">← BACK TO ARCADE</button><span class="game-mode-label" id="game-mode-label">ADVENTURE</span><span class="game-world-label" id="game-world-label">GREEN VALLEY · LEVEL 01</span></div>
           <div class="game-layout">
-            <div class="board-wrap"><div class="game-hud"><div><span class="eyebrow">SCORE</span><b id="score-display">000</b></div><div class="hud-center"><span class="eyebrow">OBJECTIVE</span><b id="objective-display">COLLECT 5 APPLES</b></div><div class="hud-timer"><span class="eyebrow">BEST</span><b id="best-display">000</b></div></div><div class="canvas-frame"><canvas id="canvas" width="600" height="600" aria-label="Snake Arcade game board"></canvas><div class="game-overlay" id="game-overlay"><div class="overlay-card"><span class="overlay-pixel">✳</span><span class="eyebrow" id="overlay-eyebrow">READY WHEN YOU ARE</span><h2 id="overlay-title">Let’s play.</h2><p id="overlay-copy">Use the arrow keys or WASD to move.</p><button class="button button-primary" data-action="overlay-start" id="overlay-button">START RUN <span>↗</span></button></div></div></div><div class="touch-controls" aria-label="Touch controls"><button data-direction="up" aria-label="Move up">↑</button><div><button data-direction="left" aria-label="Move left">←</button><button data-direction="down" aria-label="Move down">↓</button><button data-direction="right" aria-label="Move right">→</button></div></div></div>
+            <div class="board-wrap"><div class="game-hud"><div><span class="eyebrow">SCORE</span><b id="score-display">000</b></div><div class="hud-center"><span class="eyebrow">OBJECTIVE</span><b id="objective-display">COLLECT 5 APPLES</b></div><div class="hud-timer"><span class="eyebrow">BEST</span><b id="best-display">000</b></div></div><div class="canvas-frame"><canvas id="canvas" width="600" height="600" aria-label="Snake Arcade game board"></canvas><div class="game-overlay" id="game-overlay"><div class="overlay-card"><span class="overlay-pixel">✳</span><span class="eyebrow" id="overlay-eyebrow">READY WHEN YOU ARE</span><h2 id="overlay-title">Let’s play.</h2><p id="overlay-copy">Use the arrow keys or WASD to move.</p><button class="button button-primary" data-action="overlay-start" id="overlay-button">START RUN <span>↗</span></button></div></div></div><div class="touch-controls" id="touch-controls" aria-label="Touch controls"><button data-direction="up" aria-label="Move up">↑</button><button data-direction="left" aria-label="Move left">←</button><button data-direction="right" aria-label="Move right">→</button><button data-direction="down" aria-label="Move down">↓</button></div></div>
             <aside class="game-side"><div class="panel run-panel"><span class="eyebrow">THIS RUN</span><h3 id="run-title">Green Valley</h3><p id="run-description">A quiet place to find your rhythm.</p><div class="run-metric"><span>APPLES</span><b id="apples-display">0 / 5</b></div><div class="run-metric"><span>LEVEL</span><b id="level-display">01</b></div><div class="run-metric" id="timer-row"><span>TIME LEFT</span><b id="timer-display">1:00</b></div><div class="run-metric"><span>POWER-UP</span><b id="power-display">NONE</b></div></div><div class="game-actions"><button class="button button-secondary button-wide" data-action="pause-game" id="pause-button">Ⅱ &nbsp; PAUSE</button><button class="button button-quiet button-wide" data-action="restart-game">↻ &nbsp; RESTART RUN</button></div><div class="game-tip"><span>TIP FROM THE ARCADE</span><p id="game-tip">Plan your next turn before the corner.</p></div></aside>
           </div>
         </section>

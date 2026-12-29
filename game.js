@@ -46,7 +46,11 @@ function freshProfile() {
     totalScore: 0, goldenApples: 0, completedLevels: [], unlockedLevels: [0],
     unlockedSkins: ["classic"], selectedSkin: "classic", achievements: [],
     survivalBest: 0, challengeWins: 0, bestByMode: {},
-    settings: { sound: false, volume: 35, reducedMotion: false, difficulty: "normal" },
+    settings: {
+      sound: false, volume: 35, reducedMotion: false, difficulty: "normal",
+      touchControls: true, swipeControls: true, controlSize: 46, controlOpacity: 28,
+      controlPositions: { up: { x: 82, y: 68 }, left: { x: 72, y: 80 }, right: { x: 92, y: 80 }, down: { x: 82, y: 92 } },
+    },
     lastRun: { mode: "adventure", level: 0 },
   };
 }
@@ -65,7 +69,10 @@ function readProfile() {
       unlockedSkins: Array.isArray(saved.unlockedSkins) ? saved.unlockedSkins : ["classic"],
       achievements: Array.isArray(saved.achievements) ? saved.achievements : [],
       bestByMode: saved.bestByMode && typeof saved.bestByMode === "object" ? saved.bestByMode : {},
-      settings: { ...profile.settings, ...(saved.settings || {}) },
+      settings: {
+        ...profile.settings, ...(saved.settings || {}),
+        controlPositions: { ...profile.settings.controlPositions, ...((saved.settings && saved.settings.controlPositions) || {}) },
+      },
       lastRun: { ...profile.lastRun, ...(saved.lastRun || {}) },
     };
   } catch (error) {
@@ -307,6 +314,41 @@ function renderSettings() {
   renderProfileBits();
   document.getElementById("volume-range").value = profile.settings.volume;
   document.getElementById("difficulty-select").value = profile.settings.difficulty;
+  document.getElementById("touch-controls-toggle").checked = profile.settings.touchControls !== false;
+  document.getElementById("swipe-controls-toggle").checked = profile.settings.swipeControls !== false;
+  document.getElementById("control-size-range").value = profile.settings.controlSize || 46;
+  document.getElementById("control-opacity-range").value = profile.settings.controlOpacity || 28;
+  document.getElementById("control-size-value").textContent = `${profile.settings.controlSize || 46} px`;
+  document.getElementById("control-opacity-value").textContent = `${profile.settings.controlOpacity || 28}%`;
+  applyControlPreferences();
+  renderControlPreview();
+}
+
+function applyControlPreferences() {
+  const controls = document.getElementById("touch-controls");
+  if (!controls) return;
+  controls.hidden = profile.settings.touchControls === false;
+  controls.style.setProperty("--control-size", `${profile.settings.controlSize || 46}px`);
+  controls.style.setProperty("--control-opacity", String((profile.settings.controlOpacity ?? 28) / 100));
+  const positions = profile.settings.controlPositions || {};
+  controls.querySelectorAll("[data-direction]").forEach((button) => {
+    const point = positions[button.dataset.direction] || { x: 82, y: 68 };
+    button.style.left = `${point.x}%`;
+    button.style.top = `${point.y}%`;
+  });
+}
+
+function renderControlPreview() {
+  const preview = document.getElementById("control-preview");
+  if (!preview) return;
+  const positions = profile.settings.controlPositions || {};
+  preview.style.setProperty("--preview-control-size", `${profile.settings.controlSize || 46}px`);
+  preview.style.setProperty("--preview-control-opacity", String((profile.settings.controlOpacity ?? 28) / 100));
+  preview.querySelectorAll("[data-preview-direction]").forEach((button) => {
+    const point = positions[button.dataset.previewDirection] || { x: 82, y: 68 };
+    button.style.left = `${point.x}%`;
+    button.style.top = `${point.y}%`;
+  });
 }
 
 function worldIsUnlocked(worldIndex) {
@@ -731,6 +773,55 @@ document.getElementById("difficulty-select").addEventListener("change", (event) 
   profile.settings.difficulty = event.target.value;
   saveProfile();
 });
+document.getElementById("touch-controls-toggle").addEventListener("change", (event) => {
+  profile.settings.touchControls = event.target.checked;
+  saveProfile(); applyControlPreferences();
+});
+document.getElementById("swipe-controls-toggle").addEventListener("change", (event) => {
+  profile.settings.swipeControls = event.target.checked;
+  saveProfile();
+});
+document.getElementById("control-size-range").addEventListener("input", (event) => {
+  profile.settings.controlSize = Number(event.target.value);
+  document.getElementById("control-size-value").textContent = `${profile.settings.controlSize} px`;
+  saveProfile(); applyControlPreferences(); renderControlPreview();
+});
+document.getElementById("control-opacity-range").addEventListener("input", (event) => {
+  profile.settings.controlOpacity = Number(event.target.value);
+  document.getElementById("control-opacity-value").textContent = `${profile.settings.controlOpacity}%`;
+  saveProfile(); applyControlPreferences(); renderControlPreview();
+});
+document.getElementById("reset-control-layout").addEventListener("click", () => {
+  profile.settings.controlPositions = { up: { x: 82, y: 68 }, left: { x: 72, y: 80 }, right: { x: 92, y: 80 }, down: { x: 82, y: 92 } };
+  saveProfile(); applyControlPreferences(); renderControlPreview();
+});
+
+let draggingPreviewButton = null;
+const controlPreview = document.getElementById("control-preview");
+controlPreview.addEventListener("pointerdown", (event) => {
+  const button = event.target.closest("[data-preview-direction]");
+  if (!button) return;
+  draggingPreviewButton = button;
+  button.setPointerCapture(event.pointerId);
+  event.preventDefault();
+});
+controlPreview.addEventListener("pointermove", (event) => {
+  if (!draggingPreviewButton) return;
+  const bounds = controlPreview.getBoundingClientRect();
+  const x = Math.max(8, Math.min(92, ((event.clientX - bounds.left) / bounds.width) * 100));
+  const y = Math.max(12, Math.min(88, ((event.clientY - bounds.top) / bounds.height) * 100));
+  const direction = draggingPreviewButton.dataset.previewDirection;
+  profile.settings.controlPositions[direction] = { x: Math.round(x), y: Math.round(y) };
+  draggingPreviewButton.style.left = `${x}%`;
+  draggingPreviewButton.style.top = `${y}%`;
+  applyControlPreferences();
+});
+controlPreview.addEventListener("pointerup", () => {
+  if (!draggingPreviewButton) return;
+  draggingPreviewButton = null; saveProfile();
+});
+controlPreview.addEventListener("pointercancel", () => { draggingPreviewButton = null; saveProfile(); });
+
 document.getElementById("name-dialog").addEventListener("close", (event) => {
   if (event.target.returnValue !== "save") return;
   const name = document.getElementById("name-input").value.trim();
@@ -777,3 +868,4 @@ renderHome();
 renderPlay();
 renderCustomize();
 renderSettings();
+applyControlPreferences();

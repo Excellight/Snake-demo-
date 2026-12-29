@@ -26,12 +26,12 @@ document.addEventListener("keydown", (event) => {
 
 let swipeStart = null;
 canvas.addEventListener("pointerdown", (event) => {
-  if (event.pointerType === "mouse") return;
+  if (event.pointerType === "mouse" || profile.settings.swipeControls === false) return;
   swipeStart = { x: event.clientX, y: event.clientY };
 });
 
 canvas.addEventListener("pointerup", (event) => {
-  if (!swipeStart) return;
+  if (!swipeStart || profile.settings.swipeControls === false) { swipeStart = null; return; }
   const dx = event.clientX - swipeStart.x;
   const dy = event.clientY - swipeStart.y;
   swipeStart = null;

@@ -162,6 +162,7 @@ function playTone(frequency, duration = 0.08, waveform = "square") {
 function navigate(page) {
   const target = document.getElementById(`page-${page}`);
   if (!target) return;
+  document.body.classList.toggle("playing-game", page === "game");
   if (page !== "game") stopLoop();
   document.querySelectorAll(".page").forEach((section) => section.classList.toggle("active", section === target));
   document.querySelectorAll("[data-page]").forEach((link) => {

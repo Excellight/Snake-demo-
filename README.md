@@ -68,7 +68,7 @@ You can also explore achievements and unlock additional rewards as you progress.
 
 You can play directly in your browser without creating an account or installing anything.
 
-"Play Snake Arcade" (YOUR-GITHUB-PAGES-LINK)
+"Play Snake Arcade" (https://excellight.github.io/Snake-demo-/)
 
 The game is designed to work on both mobile devices and computers.
 

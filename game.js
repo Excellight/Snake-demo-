@@ -464,6 +464,9 @@ function startGame(options = {}) {
   setOverlay("READY WHEN YOU ARE", "Let’s play.", modeInfo[mode].objective, "START RUN", "overlay-start");
   document.getElementById("pause-button").disabled = false;
   document.getElementById("pause-button").innerHTML = "Ⅱ &nbsp; PAUSE";
+  document.getElementById("mobile-pause-button").disabled = false;
+  document.getElementById("mobile-pause-button").setAttribute("aria-label", "Pause game");
+  document.getElementById("overlay-secondary-actions").classList.remove("visible");
   drawGame();
 }
 
@@ -490,9 +493,13 @@ function togglePause() {
     gamePhase = "paused";
     setOverlay("RUN PAUSED", "Take your time.", "Your snake is waiting right where you left it.", "RESUME RUN", "overlay-start");
     document.getElementById("pause-button").innerHTML = "▶ &nbsp; RESUME";
+    document.getElementById("mobile-pause-button").setAttribute("aria-label", "Resume game");
+    document.getElementById("overlay-secondary-actions").classList.add("visible");
   } else if (gamePhase === "paused") {
     startLoop();
     document.getElementById("pause-button").innerHTML = "Ⅱ &nbsp; PAUSE";
+    document.getElementById("mobile-pause-button").setAttribute("aria-label", "Pause game");
+    document.getElementById("overlay-secondary-actions").classList.remove("visible");
   }
 }
 
@@ -649,6 +656,8 @@ function finishRun(reason) {
     setOverlay(reason === "time" ? "CLOCK RAN OUT" : "NICE RUN", headline, `Score ${score} · ${run.apples} apples collected. Fancy another?`, "PLAY AGAIN", "overlay-start");
   }
   document.getElementById("pause-button").disabled = true;
+  document.getElementById("mobile-pause-button").disabled = true;
+  document.getElementById("overlay-secondary-actions").classList.add("visible");
   updateGameHUD();
   persistAndRefresh();
 }
@@ -694,6 +703,7 @@ function setOverlay(eyebrow, title, copy, button, action) {
   control.innerHTML = `${button} <span>↗</span>`;
   control.dataset.action = action;
   document.getElementById("game-overlay").classList.remove("hidden");
+  if (action !== "overlay-start") document.getElementById("overlay-secondary-actions").classList.add("visible");
 }
 
 function updateGameHUD() {
@@ -715,7 +725,9 @@ function updateGameHUD() {
   }
   const activePower = Object.entries(run.effects).find(([, duration]) => duration > 0);
   document.getElementById("power-display").textContent = activePower ? ({ speed: "SPEED", slow: "SLOW", shield: "SHIELD" })[activePower[0]] : "NONE";
-  document.getElementById("pause-button").disabled = gamePhase === "dead" || gamePhase === "complete" || gamePhase === "ready";
+  const pauseDisabled = gamePhase === "dead" || gamePhase === "complete" || gamePhase === "ready";
+  document.getElementById("pause-button").disabled = pauseDisabled;
+  document.getElementById("mobile-pause-button").disabled = pauseDisabled;
 }
 
 function chooseMode(mode) {
@@ -748,11 +760,21 @@ document.addEventListener("click", (event) => {
     if (action === "quick-play") startGame({ mode: "adventure", level: currentLevelIndex() });
     if (action === "continue") startGame(profile.lastRun);
     if (action === "start-game") startGame();
-    if (action === "overlay-start") startLoop();
+    if (action === "overlay-start") {
+      if (gamePhase === "dead" || gamePhase === "complete") {
+        const { mode, level } = run;
+        startGame({ mode, level });
+        startLoop();
+      } else if (gamePhase === "paused") {
+        togglePause();
+      } else {
+        startLoop();
+      }
+    }
     if (action === "next-level") startGame({ mode: "adventure", level: Math.min(14, run.level + 1) });
     if (action === "pause-game") togglePause();
     if (action === "restart-game") startGame({ mode: run.mode, level: run.level });
-    if (action === "exit-game") navigate("home");
+    if (action === "exit-game") { stopLoop(); navigate("home"); }
     if (action === "edit-name") openNameDialog();
     if (action === "mobile-more") document.querySelector(".mobile-more-menu")?.classList.toggle("open");
     if (action === "reset-progress") {

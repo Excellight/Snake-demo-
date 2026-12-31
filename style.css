@@ -430,3 +430,34 @@ html[data-appearance="night"] .world-sign { border-color: #657b75; background: l
 #page-home .greenloop-hero { width: calc(100% + var(--greenloop-gutter) + var(--greenloop-gutter)); margin-left: calc(0px - var(--greenloop-gutter)); }
 @media (max-width: 1050px) { .main-column { --greenloop-gutter: 30px; } }
 @media (max-width: 760px) { .main-column { --greenloop-gutter: 20px; } #page-home .greenloop-hero { width: calc(100% + 40px); margin-left: -20px; } }
+
+/* Mobile gameplay controls: accessible pause without hiding the world. */
+.game-pause-float { display: none; }
+.overlay-secondary-actions { display: none; gap: 8px; margin-top: 9px; }
+.overlay-secondary-actions.visible { display: grid; }
+.overlay-secondary-actions .button { width: 100%; min-height: 38px; }
+@media (max-width: 760px) {
+  body.playing-game .game-pause-float {
+    position: absolute;
+    z-index: 6;
+    top: 9px;
+    right: 9px;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid #d9ffb555;
+    border-radius: 50%;
+    color: #e6ffd0;
+    background: #11170db8;
+    box-shadow: 0 3px 12px #0005;
+    backdrop-filter: blur(8px);
+    font-size: 16px;
+    opacity: .78;
+    touch-action: manipulation;
+  }
+  body.playing-game .game-pause-float:active { opacity: 1; transform: scale(.96); }
+  body.playing-game .game-pause-float:disabled { opacity: .28; }
+  body.playing-game .game-overlay { z-index: 8; }
+  body.playing-game .overlay-card { width: min(100%, 310px); padding: 18px; border: 1px solid #b6f36a38; border-radius: 12px; background: #11170df2; box-shadow: 0 18px 50px #0009; }
+}

@@ -461,3 +461,171 @@ html[data-appearance="night"] .world-sign { border-color: #657b75; background: l
   body.playing-game .game-overlay { z-index: 8; }
   body.playing-game .overlay-card { width: min(100%, 310px); padding: 18px; border: 1px solid #b6f36a38; border-radius: 12px; background: #11170df2; box-shadow: 0 18px 50px #0009; }
 }
+
+/* ================================================================
+   GREEN LOOP — ORNATE FANTASY ARCADE VISUAL PASS
+   Theme references: Gemini dark ruined city + light Green Valley.
+   ================================================================ */
+:root {
+  --gold: #e8c36d;
+  --gold-bright: #ffe7a0;
+  --gold-deep: #8d642b;
+  --ornate-border: #c99a48;
+  --surface-ornate: #10130feF;
+  --surface-soft: #171b14;
+}
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e8e3d2;
+  --panel: #f4eedc;
+  --panel-raised: #fff8e7;
+  --line: #b99b62;
+  --line-soft: #cbb98e;
+  --text: #292416;
+  --muted: #776b53;
+  --faint: #95866a;
+  --lime: #74c93e;
+  --lime-dark: #d9edb8;
+  --gold: #9b6b25;
+  --gold-bright: #d5a94f;
+  --gold-deep: #76501f;
+  --ornate-border: #b98635;
+  --surface-ornate: #fff9e9ed;
+  --surface-soft: #f2e9d3;
+}
+body { background: var(--bg); }
+.app-shell { background: var(--bg); }
+.sidebar { border-right: 1px solid var(--gold-deep); background: linear-gradient(180deg,#0b100d,#17170f 70%,#090d0b); }
+html[data-theme="light"] .sidebar { background: linear-gradient(180deg,#fff4d7,#e4d4ad 70%,#f8edcf); }
+.brand-mark i { background: linear-gradient(180deg,var(--gold-bright),var(--lime)); box-shadow: 0 0 8px #b6f36a55; }
+.brand-name { color: var(--gold-bright); }
+html[data-theme="light"] .brand-name, html[data-theme="light"] .brand-name span { color: #76501d; }
+.primary-nav a { border: 1px solid transparent; border-radius: 8px; }
+.primary-nav a.active { color: var(--gold-bright); border-color: #c99a486e; background: linear-gradient(135deg,#5b431e66,#141a12); box-shadow: inset 0 0 0 1px #f4d78b1a,0 4px 16px #0005; }
+html[data-theme="light"] .primary-nav a { color: #6b5736; }
+html[data-theme="light"] .primary-nav a.active { color: #674515; background: linear-gradient(135deg,#f9e5b5,#e4d09e); }
+.mini-profile,.panel,.settings-list,.control-settings,.game-tip,.game-preview,.selected-mode,.stat-card,.mode-card,.world-row,.achievement-card,.skin-card {
+  border-color: #a97c3b88 !important; border-radius: 12px !important;
+  background: linear-gradient(145deg,#242218ee,#10150fee) !important;
+  box-shadow: inset 0 1px 0 #ffe4a52c,0 10px 28px #0004,0 0 0 1px #4c351b55;
+}
+html[data-theme="light"] .mini-profile,html[data-theme="light"] .panel,html[data-theme="light"] .settings-list,html[data-theme="light"] .control-settings,html[data-theme="light"] .game-tip,html[data-theme="light"] .game-preview,html[data-theme="light"] .selected-mode,html[data-theme="light"] .stat-card,html[data-theme="light"] .mode-card,html[data-theme="light"] .world-row,html[data-theme="light"] .achievement-card,html[data-theme="light"] .skin-card {
+  color: #2c2416; border-color: #b98a3d !important;
+  background: linear-gradient(145deg,#fff8e8,#e9d9b6) !important;
+  box-shadow: inset 0 1px 0 #fff,0 8px 20px #6b4c1c22,0 0 0 1px #c39a5355;
+}
+.topbar { border-color: #9e793d88; }
+html[data-theme="light"] .topbar { border-color: #b99b62; }
+.breadcrumbs b,html[data-theme="light"] .breadcrumbs b { color: var(--gold-bright); }
+html[data-theme="light"] .breadcrumbs b { color: #73501f; }
+.icon-button,.small-icon-button { width: 42px; height: 42px; border: 1px solid var(--gold); border-radius: 12px; color: var(--gold-bright); background: linear-gradient(145deg,#3a2b16,#12140f); box-shadow: inset 0 1px 0 #ffe6a355,0 4px 12px #0005; }
+html[data-theme="light"] .icon-button,html[data-theme="light"] .small-icon-button { color: #714d1c; background: linear-gradient(145deg,#fff2ca,#d8bd80); }
+.button { min-height: 46px; border-radius: 9px; font-weight: 700; }
+.button-primary { border: 1px solid #ffe7a0; color: #251b0b; background: linear-gradient(180deg,#ffe9a6,#c9973d 55%,#9d6c28); box-shadow: inset 0 1px 0 #fff7d8,0 4px 0 #68461c,0 8px 18px #0005; }
+.button-primary:hover { color: #201708; background: linear-gradient(180deg,#fff2c5,#e0b85f); box-shadow: inset 0 1px 0 #fff,0 4px 0 #68461c,0 10px 22px #0006; }
+.button-secondary,.button-quiet,.button-danger { border: 1px solid var(--gold); color: var(--gold-bright); background: linear-gradient(145deg,#302515,#11140f); box-shadow: inset 0 1px 0 #fce7b433,0 4px 12px #0004; }
+html[data-theme="light"] .button-secondary,html[data-theme="light"] .button-quiet { color: #694719; background: linear-gradient(145deg,#fff2cf,#e3cc9b); }
+.button-danger { border-color: #b76a4c; color: #ffc0a4; }
+.greenloop-hero { min-height: min(790px,calc(100svh - 70px)); border: 1px solid var(--gold); border-radius: 0 0 18px 18px; box-shadow: 0 16px 40px #0008; }
+.greenloop-hero-scene { background-image: url('assets/dark-serpent-scene.webp'); background-position: center 43%; background-size: cover; filter: saturate(1.05) contrast(1.06); }
+html[data-theme="light"] .greenloop-hero-scene { background-image: url('assets/green-valley-scene.webp'); filter: saturate(1.04) brightness(1.04); }
+.greenloop-hero::before { background: linear-gradient(180deg,#050a12a8 0%,#080d0b35 35%,#07100ddf 100%),linear-gradient(90deg,#050a10a8,transparent 78%); }
+html[data-theme="light"] .greenloop-hero::before { background: linear-gradient(180deg,#12301b10 0%,#12301b05 36%,#172713d9 100%),linear-gradient(90deg,#14281230,transparent 80%); }
+.world-sign { border: 2px solid #d6a84e; border-radius: 14px; background: linear-gradient(145deg,#100f0bdc,#090e0be8); box-shadow: inset 0 0 0 2px #f6d78d25,0 10px 28px #0008; }
+.world-sign h1 { color: #fff0c3; text-shadow: 0 3px 0 #633d12,0 0 18px #b8e96c88; }
+.world-sign h1 span { color: #8ce44b; }
+.greenloop-intro h2 { color: #fff8e7; text-shadow: 0 3px 14px #000b; }
+.greenloop-intro h2 span { color: #b7f36a; }
+html[data-theme="light"] .greenloop-intro h2 span { color: #d0ff8a; }
+.scene-location { border: 1px solid #e5c16c; border-radius: 30px; background: #10140edb; padding: 10px 15px; }
+.scroll-cue { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 7px 15px; border: 1px solid #f0d18a; border-radius: 30px; background: #10150edb; box-shadow: 0 5px 18px #0006; }
+.scroll-cue i { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; font-style: normal; }
+.home-modes-section { padding: 32px; border: 1px solid var(--gold); border-radius: 16px; background: linear-gradient(135deg,#12170ff2,#201b10f0); box-shadow: inset 0 1px 0 #ffe5a52c,0 14px 32px #0004; }
+html[data-theme="light"] .home-modes-section { background: linear-gradient(135deg,#fff8e8,#e7d7b5); }
+.world-mode-card { min-height: 240px; padding: 18px; border: 2px solid #b98b42 !important; border-radius: 13px !important; background: linear-gradient(180deg,#151a13ee,#0b100dea) !important; box-shadow: inset 0 0 0 1px #f8d78c30,0 8px 22px #0007 !important; }
+.world-mode-card h3 { color: #ffedbf; font-family: Georgia,serif; font-size: 20px; }
+.world-mode-card p { color: #d1c6a9; }
+.world-mode-card .mode-enter-button { border: 1px solid #d9b65f; color: #ffebba; background: linear-gradient(180deg,#4b371b,#17150f); }
+html[data-theme="light"] .world-mode-card { background: linear-gradient(180deg,#fff5d9,#e0c995) !important; }
+html[data-theme="light"] .world-mode-card h3,html[data-theme="light"] .world-mode-card p { color: #49351b; }
+.page-intro { position: relative; overflow: hidden; margin: 0 0 26px; padding: 28px 30px; border: 1px solid var(--gold); border-radius: 15px; background: linear-gradient(100deg,#090e0df0 0%,#10170fe8 48%,#10120fbb 100%),url('assets/dark-serpent-scene.webp') center 42%/cover; box-shadow: inset 0 1px 0 #ffe7a633,0 12px 30px #0005; }
+.page-intro h1 { color: #fff0c9; text-shadow: 0 2px 10px #0008; }
+.page-intro p { color: #d0c8b5; }
+html[data-theme="light"] .page-intro { background: linear-gradient(100deg,#fff8e8ed,#f1e4c8dc 58%,#f1e4c8a0),url('assets/green-valley-scene.webp') center 42%/cover; }
+html[data-theme="light"] .page-intro h1 { color: #463319; text-shadow: none; }
+html[data-theme="light"] .page-intro p { color: #665538; }
+#page-settings .page-intro { background: linear-gradient(90deg,#0c0d13ee,#11101be0 55%,#17102188),url('assets/mage-settings-scene.webp') center 35%/cover; }
+html[data-theme="light"] #page-settings .page-intro { background: linear-gradient(90deg,#fff8e9ed,#f4e8d2dd 58%,#f4e8d288),url('assets/green-valley-scene.webp') center 45%/cover; }
+.mode-card,.world-row,.skin-card,.achievement-card { border-width: 2px !important; }
+.mode-card h3,.world-details h3,.skin-card h3,.achievement-card h3 { color: var(--gold-bright); }
+html[data-theme="light"] .mode-card h3,html[data-theme="light"] .world-details h3,html[data-theme="light"] .skin-card h3,html[data-theme="light"] .achievement-card h3 { color: #694719; }
+.select-control,.name-dialog input { border: 1px solid var(--gold); border-radius: 9px; background: #17170f; color: #f8e9c3; }
+html[data-theme="light"] .select-control,html[data-theme="light"] .name-dialog input { color: #43321a; background: #fff4d9; }
+.control-option { border: 1px solid #b98b42; border-radius: 10px; background: #15170f; }
+html[data-theme="light"] .control-option { background: #fff4dc; }
+.control-option b,html[data-theme="light"] .control-option b { color: var(--text); }
+.control-preview { border: 2px solid var(--gold); border-radius: 12px; }
+.setting-row { border-color: #9f783d66; }
+html[data-theme="light"] .setting-row b,html[data-theme="light"] .setting-row span { color: #5d4a2b; }
+
+/* Ornate controls are shared by desktop, mobile and the game-over overlay. */
+.game-actions { gap: 10px; }
+.game-control-button { min-height: 48px !important; justify-content: flex-start !important; gap: 12px !important; padding: 0 14px !important; border: 1px solid #d7ad5c !important; border-radius: 10px !important; color: #ffe9b1 !important; background: linear-gradient(145deg,#49351a,#15140e) !important; box-shadow: inset 0 1px 0 #fff0c744,0 4px 0 #6c4a1e,0 8px 16px #0005 !important; }
+.game-control-button:hover { border-color: #fff0b7 !important; filter: brightness(1.14); transform: translateY(-1px); }
+.game-control-button .control-glyph { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border: 1px solid #d9b45f; border-radius: 50%; color: #ffe7a0; background: #17140d; font-size: 16px; }
+.game-pause-float { border: 2px solid #e8c36d !important; border-radius: 12px !important; color: #ffe9b1 !important; background: linear-gradient(145deg,#503918ed,#10120eea) !important; box-shadow: inset 0 1px 0 #fff3c766,0 4px 14px #0009 !important; opacity: .94 !important; }
+.touch-controls button { border: 1px solid #d8b15d !important; border-radius: 10px !important; color: #ffe8aa !important; background: linear-gradient(145deg,#48351bdc,#12140fdd) !important; box-shadow: inset 0 1px 0 #fff2c644,0 4px 12px #0006 !important; }
+.game-hud { border: 1px solid #b98b42 !important; border-radius: 11px 11px 0 0 !important; background: linear-gradient(100deg,#17150e,#282013,#17150e) !important; }
+.game-hud b { color: #ffe3a0 !important; }
+.canvas-frame { border: 2px solid #b98b42 !important; border-radius: 0 0 12px 12px !important; box-shadow: 0 12px 26px #0008; }
+.overlay-card { border: 2px solid #d4a64f !important; border-radius: 15px !important; background: linear-gradient(145deg,#1d1a12f5,#090e0cf5) !important; box-shadow: inset 0 0 0 2px #f9d88b26,0 20px 50px #000b !important; }
+.overlay-card h2 { color: #ffe9b2 !important; font-family: Georgia,serif; }
+.overlay-secondary-actions .button { border: 1px solid #d6ad5d; border-radius: 9px; }
+html[data-theme="light"] .game-control-button { color: #684719 !important; background: linear-gradient(145deg,#fff0c8,#d7b36b) !important; }
+html[data-theme="light"] .game-control-button .control-glyph { color: #684719; background: #fff8e7; }
+html[data-theme="light"] .game-hud { background: linear-gradient(100deg,#fff2cc,#e7d09b,#fff2cc) !important; }
+html[data-theme="light"] .game-hud b { color: #694719 !important; }
+html[data-theme="light"] .overlay-card { background: linear-gradient(145deg,#fff7e5f5,#e8d6b4f5) !important; }
+html[data-theme="light"] .overlay-card h2 { color: #503718 !important; }
+html[data-theme="light"] .game-pause-float,html[data-theme="light"] .touch-controls button { color: #684719 !important; background: linear-gradient(145deg,#fff0c8ed,#d7b36bed) !important; }
+
+@media (max-width: 760px) {
+  .main-column { padding-right: 0 !important; padding-left: 0 !important; }
+  .topbar { height: 62px; padding: 0 14px; }
+  .page:not(.game-page) { padding: 18px 14px 34px; }
+  #page-home { padding: 0 0 32px !important; }
+  .greenloop-hero { min-height: calc(100svh - 62px); width: 100% !important; margin: 0 !important; border-radius: 0 0 15px 15px; }
+  .greenloop-hero-scene { background-position: 54% center; }
+  .world-sign { top: 18px; left: 12px; right: 12px; padding: 12px 8px; }
+  .world-sign h1 { font-size: clamp(29px,9vw,45px); }
+  .greenloop-intro { right: 0; bottom: 65px; left: 0; padding: 0 20px; }
+  .greenloop-intro h2 { font-size: clamp(38px,11vw,54px); }
+  .greenloop-intro p { max-width: 340px; font-size: 13px; }
+  .hero-actions { flex-wrap: wrap; gap: 9px; }
+  .hero-actions .button { min-height: 48px; flex: 1 1 145px; padding: 0 12px; font-size: 9px; }
+  .scene-location { right: 13px; bottom: 17px; font-size: 8px; }
+  .scroll-cue { bottom: 17px; left: 13px; min-height: 42px; padding: 5px 10px; font-size: 8px; }
+  .scroll-cue i { width: 27px; height: 27px; }
+  .home-modes-section,.home-worlds-section { margin: 17px 12px 0; padding: 20px 13px; }
+  .home-mode-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .world-mode-card,.world-mode-card:last-child { min-height: 205px; padding: 12px; }
+  .world-mode-card:last-child { grid-column: 1 / -1; }
+  .world-mode-card h3 { font-size: 17px; }
+  .page-intro { padding: 22px 18px; }
+  .page-intro h1 { font-size: clamp(30px,8vw,42px); }
+  .mode-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .mode-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .world-row { grid-template-columns: 62px minmax(0,1fr); }
+  .game-actions { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .game-actions .game-control-button { min-width: 0 !important; min-height: 42px !important; padding: 0 9px !important; font-size: 8px !important; }
+  .game-control-button .control-glyph { width: 25px; height: 25px; }
+  .sidebar { background: linear-gradient(180deg,#0b100d,#17170f) !important; }
+  html[data-theme="light"] .sidebar { background: linear-gradient(180deg,#fff4d7,#e4d4ad) !important; }
+}
+@media (max-width: 390px) {
+  .greenloop-intro { bottom: 70px; padding: 0 14px; }
+  .greenloop-intro h2 { font-size: 37px; }
+  .world-mode-card,.world-mode-card:last-child { min-height: 195px; }
+  .mode-grid { grid-template-columns: 1fr; }
+}

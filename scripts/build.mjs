@@ -1,7 +1,7 @@
 import { cp, mkdir, rm } from "node:fs/promises";
 
 const output = new URL("../dist/", import.meta.url);
-const files = ["index.html", "style.css", "game.js", "input.js", "render.js"];
+const files = ["index.html", "style.css", "game.js", "input.js", "render.js", "theme.js"];
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
